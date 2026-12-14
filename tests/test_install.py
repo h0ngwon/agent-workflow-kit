@@ -26,6 +26,55 @@ class InstallTest(unittest.TestCase):
             git.assert_not_called()
         self.assertEqual(list(self.root.iterdir()), [])
 
+    def test_list_without_target_or_network(self):
+        with patch("sys.argv", ["install.py", "--list"]), \
+                patch("subprocess.check_output") as git, \
+                contextlib.redirect_stdout(io.StringIO()) as output:
+            install.main()
+        git.assert_not_called()
+        for name in install.BUILTINS:
+            self.assertIn(name, output.getvalue().split())
+        for _, _, folders in install.PACKS.values():
+            for name in folders:
+                self.assertIn(name, output.getvalue().split())
+
+    def test_check_reports_missing_without_writing(self):
+        with patch("sys.argv", ["install.py", str(self.root), "--check"]), \
+                self.assertRaises(SystemExit) as error:
+            install.main()
+        self.assertEqual(error.exception.code, 1)
+        self.assertEqual(list(self.root.iterdir()), [])
+
+    def test_check_allows_local_edits(self):
+        install.install(self.root, self.files)
+        config = self.root / ".agents/PROJECT.md"
+        config.write_bytes(b"project settings")
+        with patch("sys.argv", ["install.py", str(self.root), "--check"]), \
+                contextlib.redirect_stdout(io.StringIO()) as output:
+            install.main()
+        self.assertIn("기존 유지 .agents", output.getvalue())
+        self.assertEqual(config.read_bytes(), b"project settings")
+
+    def test_check_includes_selected_pack(self):
+        install.install(self.root, self.files)
+        extra = Path(".agents/skills/example/SKILL.md")
+        with patch("sys.argv", ["install.py", str(self.root), "--check", "--pack", "react"]), \
+                patch("install.external_files", return_value={extra: b"example"}) as fetch, \
+                self.assertRaises(SystemExit) as error:
+            install.main()
+        fetch.assert_called_once_with("react")
+        self.assertEqual(error.exception.code, 1)
+        self.assertFalse((self.root / extra).exists())
+
+    def test_invalid_modes_do_not_install(self):
+        for flags in ([], ["--list", "--pack", "all"], [str(self.root), "--list"],
+                      [str(self.root), "--check", "--dry-run"]):
+            with self.subTest(flags=flags), patch("sys.argv", ["install.py", *flags]), \
+                    contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as error:
+                install.main()
+            self.assertEqual(error.exception.code, 2)
+        self.assertEqual(list(self.root.iterdir()), [])
+
     def test_preserves_customizations(self):
         for name in ["README.md", "AGENTS.md", ".agents/PROJECT.md"]:
             path = self.root / name
