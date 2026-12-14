@@ -1,0 +1,11 @@
+{
+  "name": "@h0ngwon/agent-workflow-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "프로젝트별 AGENTS.md, 작업 가이드, 에이전트 스킬 설치 도구",
+  "repository": "github:h0ngwon/agent-workflow-kit",
+  "engines": { "node": ">=20" },
+  "bin": { "agent-workflow-kit": "cli.mjs" },
+  "files": ["cli.mjs", "AGENTS.md", ".agents", "docs/agents"],
+  "scripts": { "test": "node --test tests/cli.test.mjs" }
+}
