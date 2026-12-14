@@ -79,7 +79,7 @@ def destination(root, relative):
     return path
 
 
-def install(target, files, dry_run=False):
+def install(target, files, dry_run=False, check=False):
     # 먼저 모든 경로를 검사해 충돌한 디렉터리나 링크에 쓰지 않는다.
     pending, kept = [], []
     for relative, data in files.items():
@@ -94,6 +94,12 @@ def install(target, files, dry_run=False):
 
     for relative in kept:
         print("기존 유지", relative)
+    if check:
+        for relative in pending:
+            print("누락", relative)
+        print(f"필수 파일 {len(files)}개 · 누락 {len(pending)}개 · 내용이 다른 기존 파일 {len(kept)}개")
+        return not pending
+
     for relative in pending:
         print("추가 예정" if dry_run else "추가", relative)
         if not dry_run:
@@ -108,17 +114,32 @@ def install(target, files, dry_run=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("target", type=Path, help="이미 존재하는 프로젝트 루트")
-    parser.add_argument("--dry-run", action="store_true", help="대상에 쓰지 않고 변경 목록 확인")
+    parser.add_argument("target", type=Path, nargs="?", help="이미 존재하는 프로젝트 루트")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--list", action="store_true", help="네트워크 없이 내장 및 선택 스킬 목록 출력")
+    mode.add_argument("--dry-run", action="store_true", help="대상에 쓰지 않고 변경 목록 확인")
+    mode.add_argument("--check", action="store_true", help="파일 존재 여부 확인. 누락 시 종료 코드 1")
     parser.add_argument("--pack", choices=(*PACKS, "all"), help="외부 스킬도 설치 (Git과 네트워크 필요)")
     args = parser.parse_args()
+    if args.list:
+        if args.target or args.pack:
+            parser.error("--list는 대상 경로나 --pack 없이 사용하세요.")
+        print(f"기본 ({len(BUILTINS)})", *BUILTINS)
+        for pack, (_, _, folders) in PACKS.items():
+            print(f"--pack {pack} ({len(folders)})", *folders)
+        return
+
+    if args.target is None:
+        parser.error("대상 프로젝트 경로를 지정하세요.")
     if not args.target.is_dir() or args.target.is_symlink():
         parser.error("대상은 심볼릭 링크가 아닌 기존 디렉터리여야 합니다.")
     files = core_files()
     for pack in PACKS:
         if args.pack in (pack, "all"):
             files.update(external_files(pack))
-    install(args.target.resolve(), files, args.dry_run)
+    complete = install(args.target.resolve(), files, dry_run=args.dry_run, check=args.check)
+    if args.check and not complete:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
