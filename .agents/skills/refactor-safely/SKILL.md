@@ -1,14 +1,14 @@
 ---
 name: refactor-safely
-description: 기존 동작을 유지하면서 불명확한 이름, 중복 로직, 복잡한 분기, 과도한 렌더링과 계산 비용을 개선할 때 사용한다.
+description: Improve unclear names, duplicate logic, complex branches, excessive rendering, or costly computations while preserving existing behavior.
 ---
 
-# 동작 보존 리팩토링
+# Refactor safely
 
-저장소에 리팩토링 기준이 있으면 우선 적용한다. 이름이 모호한지, 분기가 복잡한지, 같은 계산을 반복하는지 등 실제로 바꾸려는 문제부터 좁힌다.
+Follow the repository's refactoring guidelines when available. Identify the specific problem first, such as an ambiguous name, a complicated branch, or a repeated calculation.
 
-1. 변경할 경계와 유지해야 하는 입력·출력, 오류, 호출 순서와 횟수를 정한다. 누락된 경우 현재 동작을 고정하는 작은 테스트부터 작성한다.
-2. 복잡한 분기에는 대표 입력과 예외 입력의 결과표를 만든다. 중복처럼 보이는 두 경로에서 권한, 정렬, 기본값, 부수 효과가 다른지 비교한다.
-3. 한 번에 한 가지 이유로 바꾼다. 외부 계약을 바꾸는 수정은 별도 제안으로 분리한다.
-4. 성능 문제는 입력 크기와 반복 횟수를 먼저 정한다. 시간 및 보조 공간 복잡도와 실제 소요 시간 또는 렌더 횟수를 구분해 비교한다.
-5. 동일한 검증을 다시 실행하고 보존한 동작, 개선 근거, 미측정 부분과 남은 위험을 보고한다. 기대값만 새 출력에 맞춰 바꾸지 않는다.
+1. Define the scope and the inputs, outputs, errors, call order, and call counts to preserve. If coverage is missing, write small tests that capture current behavior before editing.
+2. For complex branches, build a table of outcomes for typical inputs and edge cases. Before combining similar paths, compare their permissions, ordering, defaults, and side effects.
+3. Make each change for one reason. Propose changes to external contracts separately.
+4. For performance work, choose input sizes and repetition counts before measuring. Report time and auxiliary space complexity separately from measured runtime or render counts.
+5. Repeat the same checks. Report the behavior preserved, evidence of improvement, unmeasured aspects, and remaining risks. Never change expected values solely to match the new output.

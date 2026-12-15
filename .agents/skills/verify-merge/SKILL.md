@@ -1,14 +1,14 @@
 ---
 name: verify-merge
-description: PR의 리뷰·검사·병합 가능 여부를 점검하거나 요청받은 조건부 병합과 연결 이슈 상태 확인을 수행할 때 사용한다.
+description: Check pull request reviews, required checks, and merge readiness. When requested, merge under the specified conditions and verify linked issue statuses.
 ---
 
-# 병합 전후 확인
+# Verify a merge
 
-저장소의 병합 규칙과 PR에 표시된 필수 조건을 확인한다. 연동 도구가 없으면 제공된 리뷰와 검사 결과로 확인 가능한 범위만 보고한다. 현재 상태를 조회할 수 없으면 병합을 진행하지 않는다.
+Read the repository's merge rules and the requirements shown on the pull request. If integration tools are unavailable, report only what the supplied reviews and check results establish. Never merge if you cannot verify the current state.
 
-1. 대상 저장소, PR 번호, 기준 브랜치, 검토한 커밋, 승인 조건을 대조한다. 병합 요청이 없으면 확인 결과만 전달한다.
-2. 리뷰 본문, 미해결 스레드, 일반 댓글, 필수 검사와 충돌을 확인한다. 리뷰가 없는 상태와 승인된 상태, 검사가 없는 상태와 통과한 상태를 각각 구분한다.
-3. 사용자가 정한 조건이나 필수 검사가 충족되지 않으면 이유를 보고한다. 수정 후에는 바뀐 커밋에서 다시 확인한다. 검토 도중 커밋이 바뀌면 이전 판단으로 병합하지 않는다.
-4. 허용된 병합만 수행한다. 지원된다면 검토한 커밋을 병합 요청에 지정한다. 응답이 불확실하면 재시도 전에 실제 병합 여부를 조회한다.
-5. 병합 대상과 결과 커밋을 확인한 후, 연동한 이슈가 있고 상태 변경이 요청 범위라면 완료 조건을 만족한 이슈만 전환하고 재조회한다. 상위 이슈의 남은 작업과 배포 여부는 구분해 보고한다.
+1. Confirm the repository, pull request number, base branch, reviewed head commit, and approval requirements. If the user only requested verification, report the results without merging.
+2. Inspect review bodies, unresolved threads, general comments, required checks, and conflicts. Record missing reviews separately from approvals and missing checks separately from passing checks.
+3. If any user condition or required check is unmet, stop and explain why. After a fix, verify the updated commit. If the head changes during review, repeat the review before merging.
+4. Merge only as authorized. Where supported, specify the reviewed head SHA in the merge request. If the response is ambiguous, check whether the merge succeeded before retrying.
+5. Confirm the destination branch and resulting commit. If issue transitions are in scope, transition only linked issues that meet their completion criteria and retrieve them again to verify their status. Report remaining parent issue work and deployment status separately.

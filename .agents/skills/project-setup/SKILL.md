@@ -1,12 +1,12 @@
 ---
 name: project-setup
-description: 새 저장소나 기존 프로젝트에 작업 지침을 적용하고 실행·검증 명령과 협업 규칙을 근거에 맞게 정리할 때 사용한다.
+description: Apply working guidelines to a new or existing repository and document how to run, verify, and collaborate on the project using evidence from the repository.
 ---
 
-# 프로젝트 초기 설정
+# Set up a project
 
-1. 현재 작업 루트와 변경 파일을 확인한다. 저장소에 있는 README, CI, 잠금 파일, AGENTS.md에서 실행 방법과 팀 규칙을 찾는다. 여러 앱이 있으면 공통 명령과 패키지별 명령을 분리한다.
-2. 실행 위치, 명령, 근거 파일, 실행 여부를 한 행씩 기록한다. 빌드에서 타입 검사를 생략하는지, 테스트가 실제 서비스에 연결되는지 확인한다. 문서에 적힌 명령을 검증 없이 성공으로 표시하지 않는다.
-3. 저장소의 기본 브랜치와 실제 개발 기준 브랜치를 구분한다. 이슈 연동, 브랜치 생성 위치, 완료 상태는 명시적 근거가 있을 때만 설정한다.
-4. 조사만 요청받으면 확인한 내용을 표로 남긴다. 설정 작성을 요청받으면 사용자가 지정한 문서나 기존 프로젝트 설정에 반영한다. 별도 문서가 없으면 `.agents/PROJECT.md`에 실행 환경, 명령, 브랜치, 이슈 관리 항목을 작성한다. 기존 규칙과 상충하는 내용은 차이를 제시한다.
-5. 실행 가능한 최소 검증을 수행하고 설정이 필요한 항목과 근거를 보고한다. 초기 설정만 요청받은 경우 외부 이슈나 저장소에 쓰지 않는다.
+1. Confirm the working root and inspect changed files. Read the README, CI configuration, lockfiles, and `AGENTS.md` for commands and team conventions. In a multi-app repository, separate shared commands from package-specific ones.
+2. Record each command in a table with its working directory, source file, and execution status. Check whether the build skips type checking and whether tests contact live services. Mark a command as successful only after verifying it.
+3. Identify both the default branch and the branch developers actually work from. Configure issue tracking, branch starting points, and completion statuses only when explicit evidence supports them.
+4. For a discovery request, return the table. For a setup request, update the document the user named or the existing project settings. If neither exists, document the runtime, commands, branches, and issue tracking in `.agents/PROJECT.md`. Call out any conflicts with existing rules.
+5. Run the smallest available check that verifies the setup. Report what still needs configuration and why. For setup-only requests, leave external issues and remote repositories unchanged.

@@ -1,16 +1,16 @@
 ---
 name: review-changes
-description: 로컬 변경 또는 PR을 인수 조건과 대조하고 실제 회귀 위험 및 빠진 검증을 근거와 함께 보고할 때 사용한다.
+description: Review local changes or a pull request against acceptance criteria and report regression risks and gaps in verification with supporting evidence.
 ---
 
-# 변경 리뷰
+# Review changes
 
-리뷰 기준은 요청한 동작과 저장소의 기여 지침에서 찾는다. 별도 명세가 없으면 호출부와 기존 테스트에서 확인한 동작을 기준으로 삼고 추정한 요구사항은 구분한다.
+Use the requested behavior and the repository's contribution guidelines as the review criteria. If there is no specification, establish the baseline from callers and existing tests. Label any inferred requirements.
 
-1. 로컬은 스테이징 전후와 새 파일을 함께 본다. PR은 실제 대상 브랜치와 마지막 커밋을 확인하고 공통 조상부터 비교한다.
-2. 요구사항 한 항목마다 변경된 진입점 → 호출부 → 데이터 경계 → 결과까지 따라간다. 삭제한 예외 처리와 공통 함수의 다른 사용처도 확인한다.
-3. 기존과 달라진 결과를 가장 작은 입력으로 재현한다. 가능하면 기준 버전에서도 같은 검증을 실행해 기존 실패를 구분한다.
-4. 리뷰 댓글은 최신 코드에 여전히 적용되는지 확인한다. 정당한 예외는 근거와 함께 설명한다.
-5. 발견 사항은 영향 순으로 파일·줄, 재현 조건, 실제 결과, 기대 결과와 최소 수정안을 제시한다. 추측은 확인 질문으로 분리한다. 문제가 없으면 검토 범위와 미검증 위험을 남긴다.
+1. For local work, inspect staged, unstaged, and untracked files. For a pull request, confirm the actual target branch and head commit, then compare the head with the merge base.
+2. For each requirement, trace the changed entry point, its callers, the data boundaries, and the observable result. Check removed error handling and other consumers of shared functions.
+3. Reproduce changed behavior with the smallest input that demonstrates it. When possible, run the same check on the baseline to identify pre-existing failures.
+4. Check whether each review comment still applies to the latest code. Explain justified exceptions with evidence.
+5. Rank findings by impact. Include the file and line, reproduction conditions, actual and expected results, and a minimal fix. Turn unverified assumptions into separate questions. If you find no issues, report the scope reviewed and any risks that remain untested.
 
-리뷰만 요청받으면 수정, 댓글 게시, 승인, 병합을 수행하지 않는다.
+For review-only requests, do not edit files, post comments, approve the pull request, or merge it.

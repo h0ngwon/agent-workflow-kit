@@ -1,18 +1,18 @@
 ---
 name: jira-ticket
-description: 요구사항이나 설계 메모를 Jira 또는 GitHub Issues용 한국어 이슈 초안과 검증 가능한 완료 조건으로 정리하고 작업을 분할할 때 사용한다.
+description: Draft Korean Jira or GitHub issues from requirements or design notes, define testable acceptance criteria, and split the work into independently verifiable tasks.
 ---
 
-# 이슈 초안
+# Draft an issue
 
-원문에서 사용자, 현재 문제, 기대 결과와 이미 확정된 계약을 추린다. 실제 키·필드명·상태값은 유지하되 민감 정보는 제외한다. 입력에 없는 제한이나 구현 방식을 요구사항으로 만들지 않는다.
+Identify the user, the current problem, the intended outcome, and any agreed contracts. Preserve exact issue keys, field names, and status values. Omit sensitive information. Include only constraints and implementation decisions supported by the source material.
 
-- 제목은 대상과 달라질 동작을 드러낸다.
-- 개요는 현재 문제와 해결 후 효과를 한두 문장으로 쓴다.
-- 범위에는 포함할 작업을 적고 오해할 가능성이 있는 경우에만 제외 범위를 붙인다.
-- 완료 조건은 준비 상태 → 조작 → 관찰 결과 순으로 작성한다. 실패와 권한 차이가 중요한 기능은 해당 경로도 포함한다.
-- 독립적으로 검증할 수 있는 결과 단위로 나눈다. 선행 작업의 산출물과 의존 관계를 적고 상위와 하위에 같은 작업량을 중복 산정하지 않는다.
+- **Title** — Name the affected feature and the behavior that should change.
+- **Overview** — Describe the problem and the expected benefit in one or two sentences.
+- **Scope** — List the work to include. Mention exclusions only when they clarify a likely misunderstanding.
+- **Acceptance criteria** — Give the starting state, the action, and the observable result for each scenario. Include failure cases and differences between permission levels where relevant.
+- **Breakdown** — Split the work by independently testable outcomes. Identify dependencies and the deliverable from each prerequisite. Avoid counting the same effort in both parent and child estimates.
 
-예를 들어 ‘검색 개선’ 대신 ‘목록으로 돌아왔을 때 검색 조건 유지’로 쓴다. 완료 조건은 ‘두 번째 결과 페이지에서 상세를 열고 돌아오면 같은 검색어와 페이지가 보인다’처럼 확인할 수 있어야 한다.
+For example, use “Keep search filters when returning to the results list.” A testable criterion would be “Open a result on page two and go back. The list shows the same query and page two.”
 
-초안은 바로 붙여넣을 수 있는 Markdown으로 제공한다. 실제 등록을 요청받으면 프로젝트와 이슈 유형, 유사한 열린 이슈를 확인하고 생성 결과를 재조회한다.
+Deliver the draft in Korean as ready-to-paste Markdown. Only create an issue when asked. Before creating it, verify the project and issue type and check for similar open issues. Retrieve the new issue to confirm the result.
